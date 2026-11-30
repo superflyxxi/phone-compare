@@ -139,6 +139,7 @@ jobs:
           extra_build_args: >-
             --cache-to type=inline 
             --build-arg NODE_VERSION=<< pipeline.parameters.node-version >>
+            --label "org.opencontainers.image.version=${CIRCLE_SHA1}"
           cache_from: ${PRIVATE_DOCKER_REGISTRY}/${PRIVATE_DOCKER_ORG}/${CIRCLE_PROJECT_REPONAME}:latest
       - run:
           name: Save docker image
